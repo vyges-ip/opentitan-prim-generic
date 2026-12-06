@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-23T20:10:45Z",
-  "updated": "2026-04-27T20:21:53Z",
+  "updated": "2026-12-06T22:09:23Z",
   "vyges_overlays": [
     {
       "path": "vyges-overlays/prim_clock_gating.sv",
@@ -177,14 +177,92 @@
   },
   "dependencies": [
     {
-      "name": "flash_ctrl_top_specific_pkg",
-      "type": "library",
-      "description": "Package defining flash control-specific types."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:assert"
     },
     {
-      "name": "prim_fifo_sync",
-      "type": "core",
-      "description": "Synchronous FIFO for command handling."
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:cdc_rand_delay"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:fifo"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:mubi_pkg"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:pad_wrapper_pkg"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:sec_anchor"
+    },
+    {
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:util_memload"
+    },
+    {
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "lowrisc:tlul:headers"
+    },
+    {
+      "name": "lowrisc:prim:buf",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_buf",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_inv",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:clock_mux2",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:flop_2sync",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1p",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_1p_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:prim:ram_2p_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:systems:ast_pkg",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_ip:flash_ctrl_prim_reg_top",
+      "type": "virtual"
+    },
+    {
+      "name": "lowrisc:virtual_ip:flash_ctrl_top_specific_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -228,6 +306,382 @@
     },
     "schema": {
       "version": "1.0.0"
+    }
+  },
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [],
+      "provides": [
+        "lowrisc:virtual_prim_tech:all"
+      ],
+      "depends": [
+        "lowrisc:prim_generic:prim_pkg",
+        "lowrisc:prim_generic:and2",
+        "lowrisc:prim_generic:buf",
+        "lowrisc:prim_generic:clock_buf",
+        "lowrisc:prim_generic:clock_div",
+        "lowrisc:prim_generic:clock_gating",
+        "lowrisc:prim_generic:clock_inv",
+        "lowrisc:prim_generic:clock_mux2",
+        "lowrisc:prim_generic:const",
+        "lowrisc:prim_generic:const_sec",
+        "lowrisc:prim_generic:flop",
+        "lowrisc:prim_generic:flop_2sync",
+        "lowrisc:prim_generic:rst_sync",
+        "lowrisc:prim_generic:flop_en",
+        "lowrisc:prim_generic:pad_attr",
+        "lowrisc:prim_generic:pad_wrapper",
+        "lowrisc:prim_generic:ram_1p",
+        "lowrisc:prim_generic:ram_1r1w",
+        "lowrisc:prim_generic:ram_2p",
+        "lowrisc:prim_generic:rom",
+        "lowrisc:prim_generic:usb_diff_rx",
+        "lowrisc:prim_generic:xnor2",
+        "lowrisc:prim_generic:xor2",
+        "lowrisc:prim_generic:flop_no_rst",
+        "lowrisc:prim_generic:inv"
+      ]
+    },
+    "lowrisc:prim_generic:and2": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_and2.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:and2"
+      ]
+    },
+    "lowrisc:prim_generic:buf": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_buf.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:buf"
+      ]
+    },
+    "lowrisc:prim_generic:clock_buf": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_buf.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:clock_buf"
+      ]
+    },
+    "lowrisc:prim_generic:clock_div": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_div.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:clock_div"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:flop",
+        "lowrisc:prim:clock_inv",
+        "lowrisc:prim:clock_buf",
+        "lowrisc:prim:clock_mux2"
+      ]
+    },
+    "lowrisc:prim_generic:clock_gating": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_gating.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:clock_gating"
+      ]
+    },
+    "lowrisc:prim_generic:clock_inv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_inv.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:clock_inv"
+      ],
+      "depends": [
+        "lowrisc:prim:clock_mux2"
+      ]
+    },
+    "lowrisc:prim_generic:clock_mux2": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_clock_mux2.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:clock_mux2"
+      ],
+      "depends": [
+        "lowrisc:prim:assert"
+      ]
+    },
+    "lowrisc:prim_generic:const": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_const.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:const"
+      ]
+    },
+    "lowrisc:prim_generic:const_sec": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_const_sec.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:const_sec"
+      ]
+    },
+    "lowrisc:prim_generic:flash": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_generic_flash_bank.sv",
+        "rtl/prim_flash.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:flash"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:fifo",
+        "lowrisc:tlul:headers",
+        "lowrisc:prim:ram_1p",
+        "lowrisc:systems:ast_pkg",
+        "lowrisc:virtual_ip:flash_ctrl_top_specific_pkg",
+        "lowrisc:virtual_ip:flash_ctrl_prim_reg_top",
+        "lowrisc:prim:mubi_pkg",
+        "lowrisc:prim:ram_1p_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:flop": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_flop.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:flop"
+      ]
+    },
+    "lowrisc:prim_generic:flop_2sync": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_flop_2sync.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:flop_2sync"
+      ],
+      "depends": [
+        "lowrisc:prim:flop",
+        "lowrisc:prim:cdc_rand_delay"
+      ]
+    },
+    "lowrisc:prim_generic:flop_en": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_flop_en.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:flop_en"
+      ],
+      "depends": [
+        "lowrisc:prim:sec_anchor"
+      ]
+    },
+    "lowrisc:prim_generic:flop_no_rst": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_flop_no_rst.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:flop_no_rst"
+      ]
+    },
+    "lowrisc:prim_generic:inv": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_inv.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:inv"
+      ]
+    },
+    "lowrisc:prim_generic:pad_attr": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_pad_attr.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:pad_attr"
+      ],
+      "depends": [
+        "lowrisc:prim:pad_wrapper_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:pad_wrapper": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_pad_wrapper.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:pad_wrapper"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim:pad_wrapper_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:prim_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_pkg.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:prim_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:ram_1p": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1p.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:ram_1p"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim_generic:ram_1p_pkg",
+        "lowrisc:prim:util_memload"
+      ]
+    },
+    "lowrisc:prim_generic:ram_1p_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1p_pkg.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:ram_1p_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:ram_1r1w": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1r1w.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:ram_1r1w"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim_generic:ram_1r1w_pkg",
+        "lowrisc:prim:util_memload"
+      ]
+    },
+    "lowrisc:prim_generic:ram_1r1w_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_1r1w_pkg.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:ram_1r1w_pkg"
+      ],
+      "depends": [
+        "lowrisc:prim:ram_2p_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:ram_2p": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_2p.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:ram_2p"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim_generic:ram_2p_pkg",
+        "lowrisc:prim:util_memload"
+      ]
+    },
+    "lowrisc:prim_generic:ram_2p_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_ram_2p_pkg.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:ram_2p_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:rom": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_rom.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:rom"
+      ],
+      "depends": [
+        "lowrisc:prim:assert",
+        "lowrisc:prim_generic:rom_pkg",
+        "lowrisc:prim:util_memload"
+      ]
+    },
+    "lowrisc:prim_generic:rom_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_rom_pkg.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:rom_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:rst_sync": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_rst_sync.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:rst_sync"
+      ],
+      "depends": [
+        "lowrisc:prim:clock_mux2",
+        "lowrisc:prim:flop_2sync",
+        "lowrisc:prim:mubi_pkg"
+      ]
+    },
+    "lowrisc:prim_generic:usb_diff_rx": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_usb_diff_rx.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:usb_diff_rx"
+      ],
+      "depends": [
+        "lowrisc:prim:buf"
+      ]
+    },
+    "lowrisc:prim_generic:xnor2": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_xnor2.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:xnor2"
+      ]
+    },
+    "lowrisc:prim_generic:xor2": {
+      "type": "rtl",
+      "files": [
+        "rtl/prim_xor2.sv"
+      ],
+      "provides": [
+        "lowrisc:prim:xor2"
+      ]
     }
   }
 }
