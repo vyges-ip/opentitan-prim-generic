@@ -1,0 +1,51 @@
+Use the Xilinx clock buffer for prim_clock_gating on FPGA builds instead of an inferred latch.
+
+Upstream rtl/prim_clock_gating.sv (the generic, technology-independent cell) gates the clock with
+an always_latch. Vivado infers a latch from it (Synth 8-327), which our FPGA synthesis warning
+gate promotes to an error. Under XILINX_FPGA (defined by the FPGA build scripts) this patch
+instantiates BUFGCE (FpgaBufGlobal = 1) or BUFHCE (FpgaBufGlobal = 0), or passes the clock
+through (NoFpgaGate = 1). Every other target (ASIC synthesis, simulation) keeps upstream's
+latch unchanged.
+
+Replaces the former vyges-overlays/prim_clock_gating.sv (same logic; the upstream file is now
+kept as is around it).
+
+Applied after download (heddle, soc-generator), -p1 from the repository root.
+
+diff --git a/rtl/prim_clock_gating.sv b/rtl/prim_clock_gating.sv
+index dc092ea..c3bdbef 100644
+--- a/rtl/prim_clock_gating.sv
++++ b/rtl/prim_clock_gating.sv
+@@ -17,6 +17,25 @@ module prim_clock_gating #(
+   output logic clk_o
+ );
+ 
++`ifdef XILINX_FPGA
++  // Vyges patch: Vivado infers a latch from the always_latch below (Synth 8-327). On Xilinx
++  // FPGA builds (XILINX_FPGA defined) use the BUFGCE/BUFHCE clock buffer instead.
++  if (NoFpgaGate) begin : gen_no_fpga_gate
++    assign clk_o = clk_i;
++  end else if (FpgaBufGlobal) begin : gen_fpga_buf_global
++    BUFGCE u_bufgce (
++      .I  (clk_i),
++      .CE (en_i | test_en_i),
++      .O  (clk_o)
++    );
++  end else begin : gen_fpga_buf_local
++    BUFHCE u_bufhce (
++      .I  (clk_i),
++      .CE (en_i | test_en_i),
++      .O  (clk_o)
++    );
++  end
++`else
+   logic en_latch /* verilator clock_enable */;
+   always_latch begin
+     if (!clk_i) begin
+@@ -24,5 +43,6 @@ module prim_clock_gating #(
+     end
+   end
+   assign clk_o = en_latch & clk_i;
++`endif
+ 
+ endmodule
